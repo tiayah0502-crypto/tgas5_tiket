@@ -22,10 +22,10 @@ jobs:
           update: true
           install: mingw-w64-ucrt-x86_64-gcc
 
-      - name: Compile C++
+      - name: Compile C++ as standalone EXE
         shell: msys2 {0}
         run: |
-          g++ -std=c++17 main.cpp -o tiket-bus.exe
+          g++ -std=c++17 -O2 -Wall -static -static-libgcc -static-libstdc++ main.cpp -o tiket-bus.exe
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
